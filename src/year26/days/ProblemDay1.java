@@ -31,7 +31,7 @@ public class ProblemDay1 extends ProblemDay2026 {
             .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
             .entrySet()
             .stream()
-            .sorted(Map.Entry.comparingByValue())
+            .sorted(comparator)
             .limit(3)
             .map(Map.Entry::getKey)
             .reduce(1, (a,b) -> a * b);

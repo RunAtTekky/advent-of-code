@@ -1,0 +1,14 @@
+package utils;
+
+import java.util.Arrays;
+import java.util.stream.Stream;
+
+public class StringUtils {
+  public static String[] lines(String s) {
+    return s.split("\n");
+  }
+
+  public static Stream<String> streamLines(String s) {
+    return Arrays.stream(lines(s));
+  }
+}

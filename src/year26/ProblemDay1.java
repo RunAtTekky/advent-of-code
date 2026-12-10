@@ -17,8 +17,7 @@ public class ProblemDay1 extends ProblemDay2026 {
   protected Object part1() {
     String input = takeInput();
 
-    return StringUtils.streamLines(input)
-            .map(Integer::valueOf)
+    return StringUtils.streamIntegerLines(input)
             .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
             .entrySet()
             .stream()

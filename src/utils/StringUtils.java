@@ -11,4 +11,9 @@ public class StringUtils {
   public static Stream<String> streamLines(String s) {
     return Arrays.stream(lines(s));
   }
+
+  public static Stream<Integer> streamIntegerLines(String s) {
+    return streamLines(s)
+            .map(Integer::valueOf);
+  }
 }

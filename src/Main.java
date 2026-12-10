@@ -1,3 +1,6 @@
+import common.ProblemDay;
+import year26.ProblemDay1;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 void main() {
@@ -10,4 +13,8 @@ void main() {
     // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
     IO.println("i = " + i);
   }
+
+  ProblemDay day1 = new ProblemDay1();
+
+  day1.printAnswer();
 }

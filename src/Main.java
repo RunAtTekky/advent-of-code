@@ -1,5 +1,5 @@
 import common.ProblemDay;
-import year26.ProblemDay1;
+import year26.days.ProblemDay1;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.

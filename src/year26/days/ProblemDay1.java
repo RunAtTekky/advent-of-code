@@ -1,6 +1,7 @@
-package year26;
+package year26.days;
 
 import utils.StringUtils;
+import year26.ProblemDay2026;
 
 import java.util.Comparator;
 import java.util.Map;

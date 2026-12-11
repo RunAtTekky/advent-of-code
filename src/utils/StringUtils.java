@@ -16,4 +16,9 @@ public class StringUtils {
     return streamLines(s)
             .map(Integer::valueOf);
   }
+
+  public static Stream<Character> streamCharacters(String s) {
+    return s.chars()
+            .mapToObj(c -> (char) c);
+  }
 }

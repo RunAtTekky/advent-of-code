@@ -41,8 +41,10 @@ public abstract class ProblemDay {
   protected abstract Object part2();
 
   public void printAnswer() {
+    System.out.println("Printing answers for " + year + "-day" + day);
     System.out.println("Part 1: " + part1());
     System.out.println("Part 2: " + part2());
+    System.out.println();
   }
 
 }

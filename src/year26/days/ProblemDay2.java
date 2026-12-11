@@ -58,7 +58,7 @@ public class ProblemDay2 extends ProblemDay2026 {
     var frequencyMap = StringUtils.streamCharacters(input)
             .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 
-    System.out.println(frequencyMap);
+//    System.out.println(frequencyMap);
 
     int sz = input.length();
     while (sz-- > 0) {

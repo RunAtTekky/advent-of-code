@@ -1,6 +1,6 @@
 package year26.days;
 
-import year26.MicrowaveOperation;
+import year26.MicrowaveButton;
 import year26.ProblemDay2026;
 
 import java.util.ArrayList;
@@ -16,7 +16,7 @@ public class ProblemDay5 extends ProblemDay2026 {
   }
 
   private final Set<Long> possibleNumbers = new HashSet<>();
-  private List<String> buttonsAvailable = new ArrayList<>();
+  private List<MicrowaveButton> buttonsAvailable = new ArrayList<>();
   private boolean isPart2;
 
   private static final int LIMIT = 3;
@@ -36,7 +36,8 @@ public class ProblemDay5 extends ProblemDay2026 {
   }
 
   private Long solve() {
-    clearOtherVariablesAndSetButton();
+    reset();
+    setButtonsAvailable();
 
     findAllPossibleNumbers(0L, new ArrayList<>());
 
@@ -45,15 +46,13 @@ public class ProblemDay5 extends ProblemDay2026 {
             .sum();
   }
 
-  private void findAllPossibleNumbers(Long currentNumber, List<String> operations) {
+  private void findAllPossibleNumbers(Long currentNumber, List<MicrowaveButton> operations) {
     if (!possibleNumbers.add(currentNumber) && isPart2) return;
 
     if (!isPart2 && operations.size() >= Math.min(LIMIT, buttonsAvailable.size())) return;
 
-    for (String button : buttonsAvailable) {
-      MicrowaveOperation op = MicrowaveOperation.findOperation(button);
-
-      Long newNumber = op.applyOperation(currentNumber);
+    for (MicrowaveButton button : buttonsAvailable) {
+      Long newNumber = button.applyOperation(currentNumber);
 
       if (newNumber <= 0L) continue;
       if (newNumber >= 10_000L) continue;
@@ -64,10 +63,14 @@ public class ProblemDay5 extends ProblemDay2026 {
     }
   }
 
-  private void clearOtherVariablesAndSetButton() {
+  private void reset() {
     possibleNumbers.clear();
+  }
+
+  private void setButtonsAvailable() {
     buttonsAvailable = Arrays.stream(takeInput().split(" "))
             .map(button -> button.substring(1, button.length() - 1))
+            .map(MicrowaveButton::findOperation)
             .toList();
   }
 }

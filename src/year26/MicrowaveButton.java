@@ -2,10 +2,10 @@ package year26;
 
 import java.util.List;
 
-public abstract class MicrowaveOperation {
+public abstract class MicrowaveButton {
   public abstract Long applyOperation(Long current);
 
-  public static class Add extends MicrowaveOperation{
+  public static class Add extends MicrowaveButton {
     Long number;
 
     public Add(Long number) {
@@ -18,7 +18,7 @@ public abstract class MicrowaveOperation {
     }
   }
 
-  public static class Multiple extends MicrowaveOperation {
+  public static class Multiple extends MicrowaveButton {
     Long number;
 
     public Multiple(Long number) {
@@ -31,7 +31,7 @@ public abstract class MicrowaveOperation {
     }
   }
 
-  public static class Divide extends MicrowaveOperation {
+  public static class Divide extends MicrowaveButton {
     Long number;
 
     public Divide(Long number) {
@@ -44,7 +44,7 @@ public abstract class MicrowaveOperation {
     }
   }
 
-  public static class Transition extends MicrowaveOperation {
+  public static class Transition extends MicrowaveButton {
     Long from;
     Long to;
 
@@ -59,14 +59,14 @@ public abstract class MicrowaveOperation {
     }
   }
 
-  public static class Oct extends MicrowaveOperation {
+  public static class Oct extends MicrowaveButton {
     @Override
     public Long applyOperation(Long current) {
       return Long.valueOf(Long.toOctalString(current));
     }
   }
 
-  public static class Backspace extends MicrowaveOperation {
+  public static class Backspace extends MicrowaveButton {
     @Override
     public Long applyOperation(Long current) {
       if (current.toString().length() == 1) return 0L;
@@ -75,7 +75,7 @@ public abstract class MicrowaveOperation {
     }
   }
 
-  public static MicrowaveOperation findOperation(String operation) {
+  public static MicrowaveButton findOperation(String operation) {
     if (operation.contains("*")) {
       return new Multiple(Long.valueOf(operation.substring(1)));
     } else if (operation.contains("/")) {
@@ -97,7 +97,7 @@ public abstract class MicrowaveOperation {
   public static Long calculateValue(List<String> operations) {
     Long currentNumber = 0L;
     for (var operation : operations) {
-      MicrowaveOperation op = MicrowaveOperation.findOperation(operation);
+      MicrowaveButton op = MicrowaveButton.findOperation(operation);
       currentNumber = op.applyOperation(currentNumber);
     }
 

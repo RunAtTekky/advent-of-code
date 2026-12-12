@@ -1,7 +1,6 @@
 package year26.days;
 
 import year26.MicrowaveOperation;
-import year26.MicrowaveOperation.*;
 import year26.ProblemDay2026;
 
 import java.util.ArrayList;
@@ -19,23 +18,18 @@ public class ProblemDay5 extends ProblemDay2026 {
 
   Set<Long> possibleNumbers = new HashSet<>();
   List<String> buttonsAvailable = new ArrayList<>();
-  Set<List<String>> possibleCombinations = new HashSet<>();
 
   private static final int LIMIT = 3;
 
+  // ANSWER: 21665
   @Override
   protected Object part1() {
-    clear();
-    buttonsAvailable = Arrays.stream(takeInput().split(" "))
-            .map(button -> button.substring(1, button.length() - 1))
-            .toList();
+    clearOtherVariablesAndSetButton();
 
-    findAllPossibleCombinations();
-
-    possibleCombinations.stream()
-            .filter(comb -> comb.size() <= LIMIT)
-            .mapToLong(MicrowaveOperation::calculateValue)
-            .forEach(comb -> possibleNumbers.add(comb));
+    backtrackAllCombinations(
+            new ArrayList<>(Collections.nCopies(buttonsAvailable.size(), false)),
+            new ArrayList<>()
+    );
 
     return possibleNumbers.stream()
             .mapToLong(Long::longValue)
@@ -45,10 +39,7 @@ public class ProblemDay5 extends ProblemDay2026 {
   // ANSWER: 40020712
   @Override
   protected Object part2() {
-    clear();
-    buttonsAvailable = Arrays.stream(takeInput().split(" "))
-            .map(button -> button.substring(1, button.length() - 1))
-            .toList();
+    clearOtherVariablesAndSetButton();
 
     findAllPossibleNumbers(0L);
 
@@ -57,18 +48,10 @@ public class ProblemDay5 extends ProblemDay2026 {
             .sum();
   }
 
-  private void findAllPossibleCombinations() {
-    List<Boolean> taken = new ArrayList<>(Collections.nCopies(buttonsAvailable.size(), false));
-
-    backtrackAllCombinations(taken, new ArrayList<>());
-  }
-
   private void backtrackAllCombinations(List<Boolean> taken, List<String> operations) {
-    possibleCombinations.add(new ArrayList<>(operations));
+    possibleNumbers.add(MicrowaveOperation.calculateValue(operations));
 
-    if (operations.size() >= Math.min(LIMIT,buttonsAvailable.size())) {
-      return;
-    }
+    if (operations.size() >= Math.min(LIMIT,buttonsAvailable.size())) return;
 
     for (int i=0; i<buttonsAvailable.size(); i++) {
       taken.set(i, true);
@@ -95,8 +78,10 @@ public class ProblemDay5 extends ProblemDay2026 {
     }
   }
 
-  private void clear() {
+  private void clearOtherVariablesAndSetButton() {
     possibleNumbers.clear();
-    possibleCombinations.clear();
+    buttonsAvailable = Arrays.stream(takeInput().split(" "))
+            .map(button -> button.substring(1, button.length() - 1))
+            .toList();
   }
 }

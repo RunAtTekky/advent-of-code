@@ -1,0 +1,78 @@
+package year26.days;
+
+import year26.ProblemDay2026;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public class ProblemDay5 extends ProblemDay2026 {
+
+  public ProblemDay5() {
+    super(5);
+  }
+
+  Set<Long> possibleNumbers = new HashSet<>();
+  List<String> buttonsAvailable = new ArrayList<>();
+  Set<List<String>> possibleCombinations = new HashSet<>();
+
+  @Override
+  protected Object part1() {
+    clear();
+    buttonsAvailable = Arrays.stream(takeInput().split(" "))
+            .map(button -> button.substring(1, button.length() - 1))
+            .toList();
+
+    findAllPossibleCombinations();
+
+    System.out.println(possibleCombinations.size());
+
+    return possibleCombinations.stream()
+            .mapToLong(this::calculateValue)
+            .sum();
+  }
+
+  @Override
+  protected Object part2() {
+    return null;
+  }
+
+  private void findAllPossibleCombinations() {
+    List<Boolean> taken = new ArrayList<>(Collections.nCopies(buttonsAvailable.size(), false));
+
+    backtrackAllCombinations(taken, new ArrayList<>());
+  }
+
+  private void backtrackAllCombinations(List<Boolean> taken, List<String> operations) {
+    possibleCombinations.add(new ArrayList<>(operations));
+
+    if (operations.size() >= buttonsAvailable.size()) {
+      return;
+    }
+
+    for (int i=0; i<buttonsAvailable.size(); i++) {
+      if (taken.get(i)) continue;
+
+      taken.set(i, true);
+      operations.add(buttonsAvailable.get(i));
+      backtrackAllCombinations(taken, operations);
+
+      operations.removeLast();
+      taken.set(i, false);
+    }
+  }
+
+  private Long calculateValue(List<String> operations) {
+    // TODO: Implement actual logic of the problem
+    return 0L;
+  }
+
+  private void clear() {
+    possibleNumbers.clear();
+    possibleCombinations.clear();
+  }
+
+}

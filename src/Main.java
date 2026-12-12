@@ -3,9 +3,8 @@ import year26.days.ProblemDay1;
 import year26.days.ProblemDay2;
 import year26.days.ProblemDay3;
 import year26.days.ProblemDay4;
+import year26.days.ProblemDay5;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 void main() {
   ProblemDay day1 = new ProblemDay1();
   day1.printAnswer();
@@ -18,4 +17,8 @@ void main() {
 
   ProblemDay day4 = new ProblemDay4();
   day4.printAnswer();
+
+  ProblemDay day5 = new ProblemDay5();
+  day5.printAnswer();
+
 }

@@ -1,5 +1,7 @@
 package year26.days;
 
+import year26.MicrowaveOperation;
+import year26.MicrowaveOperation.*;
 import year26.ProblemDay2026;
 
 import java.util.ArrayList;
@@ -32,7 +34,7 @@ public class ProblemDay5 extends ProblemDay2026 {
 
     possibleCombinations.stream()
             .filter(comb -> comb.size() <= LIMIT)
-            .mapToLong(this::calculateValue)
+            .mapToLong(MicrowaveOperation::calculateValue)
             .forEach(comb -> possibleNumbers.add(comb));
 
     return possibleNumbers.stream()
@@ -78,114 +80,11 @@ public class ProblemDay5 extends ProblemDay2026 {
     }
   }
 
-  private Long calculateValue(List<String> operations) {
-    Long currentNumber = 0L;
-    for (var operation : operations) {
-      MicrowaveOperation op = findOperation(operation);
-      currentNumber = op.applyOperation(currentNumber);
-    }
-
-    return currentNumber;
-  }
-
-  private MicrowaveOperation findOperation(String operation) {
-    if (operation.contains("*")) {
-      return new Multiple(Long.valueOf(operation.substring(1)));
-    } else if (operation.contains("/")) {
-      return new Divide(Long.valueOf(operation.substring(1)));
-    } else if (operation.contains("->")) {
-      return new Transition(
-              Long.valueOf(operation.substring(0, operation.indexOf("-"))),
-              Long.valueOf(operation.substring(operation.indexOf(">") + 1))
-      );
-    } else if (operation.contains("oct")) {
-      return new Oct();
-    } else if (operation.contains("bksp")) {
-      return new Backspace();
-    } else {
-      return new Add(Long.valueOf(operation));
-    }
-  }
-
-  private abstract static class MicrowaveOperation {
-    abstract Long applyOperation(Long current);
-  }
-
-  private static class Add extends MicrowaveOperation {
-    Long number;
-
-    Add(Long number) {
-      this.number = number;
-    }
-
-    @Override
-    Long applyOperation(Long current) {
-      return Long.valueOf(current.toString() + number.toString());
-    }
-  }
-
-  private static class Multiple extends MicrowaveOperation {
-    Long number;
-
-    Multiple(Long number) {
-      this.number = number;
-    }
-
-    @Override
-    Long applyOperation(Long current) {
-      return current * number;
-    }
-  }
-
-  private static class Divide extends MicrowaveOperation {
-    Long number;
-
-    Divide(Long number) {
-      this.number = number;
-    }
-
-    @Override
-    Long applyOperation(Long current) {
-      return current / number;
-    }
-  }
-
-  private static class Transition extends MicrowaveOperation {
-    Long from;
-    Long to;
-
-    Transition(Long from, Long to) {
-      this.from = from;
-      this.to = to;
-    }
-
-    @Override
-    Long applyOperation(Long current) {
-      return Long.valueOf(current.toString().replace(from.toString(), to.toString()));
-    }
-  }
-
-  private static class Oct extends MicrowaveOperation {
-    @Override
-    Long applyOperation(Long current) {
-      return Long.valueOf(Long.toOctalString(current));
-    }
-  }
-
-  private static class Backspace extends MicrowaveOperation {
-    @Override
-    Long applyOperation(Long current) {
-      if (current.toString().length() == 1) return 0L;
-
-      return Long.valueOf(current.toString().substring(0, current.toString().length() - 1));
-    }
-  }
-
   private void findAllPossibleNumbers(Long currentNumber) {
     if (!possibleNumbers.add(currentNumber)) return;
 
     for (String button : buttonsAvailable) {
-      MicrowaveOperation op = findOperation(button);
+      MicrowaveOperation op = MicrowaveOperation.findOperation(button);
 
       Long newNumber = op.applyOperation(currentNumber);
 

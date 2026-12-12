@@ -52,7 +52,7 @@ public class ProblemDay5 extends ProblemDay2026 {
     if (!isPart2 && operations.size() >= Math.min(LIMIT, buttonsAvailable.size())) return;
 
     for (MicrowaveButton button : buttonsAvailable) {
-      Long newNumber = button.applyOperation(currentNumber);
+      long newNumber = button.apply(currentNumber);
 
       if (newNumber <= 0L) continue;
       if (newNumber >= 10_000L) continue;
@@ -69,8 +69,7 @@ public class ProblemDay5 extends ProblemDay2026 {
 
   private void setButtonsAvailable() {
     buttonsAvailable = Arrays.stream(takeInput().split(" "))
-            .map(button -> button.substring(1, button.length() - 1))
-            .map(MicrowaveButton::findOperation)
+            .map(MicrowaveButton::parse)
             .toList();
   }
 }

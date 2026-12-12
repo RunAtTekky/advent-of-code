@@ -1,106 +1,60 @@
 package year26;
 
-import java.util.List;
+public sealed interface MicrowaveButton {
+  long apply(long current);
 
-public abstract class MicrowaveButton {
-  public abstract Long applyOperation(Long current);
-
-  public static class Add extends MicrowaveButton {
-    Long number;
-
-    public Add(Long number) {
-      this.number = number;
-    }
-
-    @Override
-    public Long applyOperation(Long current) {
-      return Long.valueOf(current.toString() + number.toString());
+  record Add(long number) implements MicrowaveButton {
+    public long apply(long current) {
+      return current * 10 + number;
     }
   }
 
-  public static class Multiple extends MicrowaveButton {
-    Long number;
-
-    public Multiple(Long number) {
-      this.number = number;
-    }
-
-    @Override
-    public Long applyOperation(Long current) {
-      return current * number;
+  record Multiply(long number) implements MicrowaveButton {
+    public long apply(long current) {
+      return number * current;
     }
   }
 
-  public static class Divide extends MicrowaveButton {
-    Long number;
-
-    public Divide(Long number) {
-      this.number = number;
-    }
-
-    @Override
-    public Long applyOperation(Long current) {
+  record Divide(long number) implements MicrowaveButton {
+    public long apply(long current) {
       return current / number;
     }
   }
 
-  public static class Transition extends MicrowaveButton {
-    Long from;
-    Long to;
-
-    public Transition(Long from, Long to) {
-      this.from = from;
-      this.to = to;
-    }
-
-    @Override
-    public Long applyOperation(Long current) {
-      return Long.valueOf(current.toString().replace(from.toString(), to.toString()));
+  record Replace(long from, long to) implements MicrowaveButton {
+    public long apply(long current) {
+      return Long.parseLong(Long.toString(current).replace("" + from, "" + to));
     }
   }
 
-  public static class Oct extends MicrowaveButton {
-    @Override
-    public Long applyOperation(Long current) {
-      return Long.valueOf(Long.toOctalString(current));
+  record Oct() implements MicrowaveButton {
+    public long apply(long current) {
+      return Long.parseLong(Long.toOctalString(current));
     }
   }
 
-  public static class Backspace extends MicrowaveButton {
-    @Override
-    public Long applyOperation(Long current) {
-      if (current.toString().length() == 1) return 0L;
-
-      return Long.valueOf(current.toString().substring(0, current.toString().length() - 1));
+  record Backspace() implements MicrowaveButton {
+    public long apply(long current) {
+      return current / 10;
     }
   }
 
-  public static MicrowaveButton findOperation(String operation) {
-    if (operation.contains("*")) {
-      return new Multiple(Long.valueOf(operation.substring(1)));
-    } else if (operation.contains("/")) {
-      return new Divide(Long.valueOf(operation.substring(1)));
+  static MicrowaveButton parse(String operation) {
+    operation = operation.substring(1, operation.length() - 1);
+
+    if (operation.startsWith("*")) {
+      return new Multiply(Long.parseLong(operation.substring(1)));
+    } else if (operation.startsWith("/")) {
+      return new Divide(Long.parseLong(operation.substring(1)));
     } else if (operation.contains("->")) {
-      return new Transition(
-              Long.valueOf(operation.substring(0, operation.indexOf("-"))),
-              Long.valueOf(operation.substring(operation.indexOf(">") + 1))
-      );
-    } else if (operation.contains("oct")) {
+      String[] operands = operation.split("->");
+      return new Replace(Long.parseLong(operands[0]), Long.parseLong(operands[1]));
+    } else if (operation.equals("oct")) {
       return new Oct();
-    } else if (operation.contains("bksp")) {
+    } else if (operation.equals("bksp")) {
       return new Backspace();
     } else {
-      return new Add(Long.valueOf(operation));
+      return new Add(Long.parseLong(operation));
     }
-  }
-
-  public static Long calculateValue(List<String> operations) {
-    Long currentNumber = 0L;
-    for (var operation : operations) {
-      MicrowaveButton op = MicrowaveButton.findOperation(operation);
-      currentNumber = op.applyOperation(currentNumber);
-    }
-
-    return currentNumber;
   }
 }

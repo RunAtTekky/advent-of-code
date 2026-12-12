@@ -40,21 +40,14 @@ public sealed interface MicrowaveButton {
   }
 
   static MicrowaveButton parse(String operation) {
-    operation = operation.substring(1, operation.length() - 1);
-
-    if (operation.startsWith("*")) {
-      return new Multiply(Long.parseLong(operation.substring(1)));
-    } else if (operation.startsWith("/")) {
-      return new Divide(Long.parseLong(operation.substring(1)));
-    } else if (operation.contains("->")) {
+    if (operation.equals("oct")) { return new Oct(); }
+    if (operation.equals("bksp")) { return new Backspace(); }
+    if (operation.startsWith("*")) { return new Multiply(Long.parseLong(operation.substring(1))); }
+    if (operation.startsWith("/")) { return new Divide(Long.parseLong(operation.substring(1))); }
+    if (operation.contains("->")) {
       String[] operands = operation.split("->");
       return new Replace(Long.parseLong(operands[0]), Long.parseLong(operands[1]));
-    } else if (operation.equals("oct")) {
-      return new Oct();
-    } else if (operation.equals("bksp")) {
-      return new Backspace();
-    } else {
-      return new Add(Long.parseLong(operation));
     }
+    return new Add(Long.parseLong(operation));
   }
 }

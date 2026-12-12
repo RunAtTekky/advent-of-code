@@ -69,6 +69,7 @@ public class ProblemDay5 extends ProblemDay2026 {
 
   private void setButtonsAvailable() {
     buttonsAvailable = Arrays.stream(takeInput().split(" "))
+            .map(operation -> operation.substring(1, operation.length() - 1) )
             .map(MicrowaveButton::parse)
             .toList();
   }

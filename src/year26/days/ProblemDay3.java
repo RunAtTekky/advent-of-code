@@ -7,16 +7,12 @@ import year26.ProblemDay2026;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
 public class ProblemDay3 extends ProblemDay2026 {
   public ProblemDay3() {
     super(3);
   }
-
-  private final char TREE = '#';
-  private final char LAND = '.';
 
   private CharGrid grid;
 
@@ -51,64 +47,60 @@ public class ProblemDay3 extends ProblemDay2026 {
     validSquares.clear();
     grid = new CharGrid(takeInput());
 
-//    System.out.println(grid);
-
-    findSquaresInGrid();
+    addAllValidSquares();
     return validSquares.size();
   }
 
-  private void findSquaresInGrid() {
+  // ANSWER: 1273
+  @Override
+  protected Object part2() {
+    validSquares.clear();
+    grid = new CharGrid(takeInput());
+
+    addAllValidSquares();
+    return validSquares.size();
+  }
+
+  private void addAllValidSquares() {
     for (int i=0; i<grid.getRows(); i++) {
       for (int j=0; j<grid.getCols(); j++) {
-        char ch = grid.charAt(new Loc(i, j));
-        if (ch != TREE) continue;
+        if (!isOnTree(new Loc(i, j))) continue;
 
-        squaresMadeStartingWith(new Loc(i, j));
+        addSquaresMadeStartingWith(new Loc(i, j));
       }
     }
   }
 
-  private void squaresMadeStartingWith(Loc startFrom) {
+  private boolean isOnTree(Loc point) {
+    if (!grid.isValidLoc(point)) return false;
+
+    char TREE = '#';
+    return grid.charAt(point) == TREE;
+  }
+
+  private void addSquaresMadeStartingWith(Loc startFrom) {
     for (long i=startFrom.getRow(); i<grid.getRows(); i++) {
       for (long j=startFrom.getCol(); j<grid.getCols(); j++) {
         Loc point = new Loc(i, j);
         if (startFrom.equals(point)
-                || grid.charAt(point) != TREE) continue;
+                || !isOnTree(point)) continue;
 
-        isValidSquare(startFrom, new Loc(i, j));
+        addValidSquare(startFrom, point);
       }
     }
   }
 
-  private boolean isValidSquare(Loc firstPoint, Loc secondPoint) {
-    if (firstPoint.compareTo(secondPoint) == 0) return false;
-
+  private void addValidSquare(Loc firstPoint, Loc secondPoint) {
     long horizontalDistance = secondPoint.getCol() - firstPoint.getCol();
     long verticalDistance = secondPoint.getRow() - firstPoint.getRow();
 
     Loc bottomRight = new Loc(secondPoint.getRow() + horizontalDistance, secondPoint.getCol() - verticalDistance);
     Loc bottomLeft = new Loc(bottomRight.getRow() - verticalDistance, bottomRight.getCol() - horizontalDistance);
 
-    boolean allValid = grid.isValidLoc(bottomRight) && grid.isValidLoc(bottomLeft);
-    if (!allValid) return false;
-
-    if(grid.charAt(bottomRight) == TREE && grid.charAt(bottomLeft) == TREE) {
+    // first and second points exist on the grid and are trees
+    if(isOnTree(bottomRight) && isOnTree(bottomLeft)) {
       validSquares.add(new Square(firstPoint, secondPoint, bottomRight, bottomLeft).sort());
-      return true;
     }
-
-    return false;
-  }
-
-  // ANSWER: 1273
-  @Override
-  protected Object part2() {
-    grid = new CharGrid(takeInput());
-    validSquares.clear();
-
-    findSquaresInGrid();
-
-    return validSquares.size();
   }
 
   private void printSquares(List<Square> squares) {

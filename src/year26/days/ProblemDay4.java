@@ -30,9 +30,11 @@ public class ProblemDay4 extends ProblemDay2026 {
             .orElse(-1);
   }
 
+  // ANSWER: 1524
   @Override
   protected Object part2() {
-    return null;
+    String barcode = takeInput().replace("\n", "");
+    return getMinInstructions(barcode);
   }
 
   private boolean isValidRepeatingLength(int repeatingLength, String barcode) {

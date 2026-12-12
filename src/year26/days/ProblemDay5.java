@@ -19,6 +19,8 @@ public class ProblemDay5 extends ProblemDay2026 {
   List<String> buttonsAvailable = new ArrayList<>();
   Set<List<String>> possibleCombinations = new HashSet<>();
 
+  private static final int LIMIT = 3;
+
   @Override
   protected Object part1() {
     clear();
@@ -30,8 +32,17 @@ public class ProblemDay5 extends ProblemDay2026 {
 
     System.out.println(possibleCombinations.size());
 
-    return possibleCombinations.stream()
+    possibleCombinations.stream()
+            .filter(comb -> comb.size() <= LIMIT)
             .mapToLong(this::calculateValue)
+            .forEach(comb -> possibleNumbers.add(comb));
+
+    possibleNumbers.stream()
+            .sorted()
+            .forEach(e -> System.out.println(e));
+
+    return possibleNumbers.stream()
+            .mapToLong(Long::longValue)
             .sum();
   }
 
@@ -49,13 +60,11 @@ public class ProblemDay5 extends ProblemDay2026 {
   private void backtrackAllCombinations(List<Boolean> taken, List<String> operations) {
     possibleCombinations.add(new ArrayList<>(operations));
 
-    if (operations.size() >= buttonsAvailable.size()) {
+    if (operations.size() >= Math.min(LIMIT,buttonsAvailable.size())) {
       return;
     }
 
     for (int i=0; i<buttonsAvailable.size(); i++) {
-      if (taken.get(i)) continue;
-
       taken.set(i, true);
       operations.add(buttonsAvailable.get(i));
       backtrackAllCombinations(taken, operations);
@@ -66,9 +75,110 @@ public class ProblemDay5 extends ProblemDay2026 {
   }
 
   private Long calculateValue(List<String> operations) {
-    // TODO: Implement actual logic of the problem
-    return 0L;
+    Long currentNumber = 0L;
+    for (var operation : operations) {
+      Op op = findOperation(operation);
+      currentNumber = op.applyOperation(currentNumber);
+    }
+
+    return currentNumber;
   }
+
+  private Op findOperation(String operation) {
+    if (operation.contains("*")) {
+      return new Multiple(Long.valueOf(operation.substring(1)));
+    } else if (operation.contains("/")) {
+      return new Divide(Long.valueOf(operation.substring(1)));
+    } else if (operation.contains("->")) {
+      return new Transition(
+              Long.valueOf(operation.substring(0, operation.indexOf("-"))),
+              Long.valueOf(operation.substring(operation.indexOf(">") + 1))
+      );
+    } else if (operation.contains("oct")) {
+      return new Oct();
+    } else if (operation.contains("bksp")) {
+      return new Bksp();
+    } else {
+      return new Add(Long.valueOf(operation));
+    }
+  }
+
+  private abstract class Op {
+    abstract Long applyOperation(Long current);
+  }
+
+  private class Add extends Op {
+    Long number;
+
+    Add(Long number) {
+      this.number = number;
+    }
+
+    @Override
+    Long applyOperation(Long current) {
+      return Long.valueOf(current.toString() + number.toString());
+    }
+  }
+
+  private class Multiple extends Op {
+    Long number;
+
+    Multiple(Long number) {
+      this.number = number;
+    }
+
+    @Override
+    Long applyOperation(Long current) {
+      return current * number;
+    }
+  }
+
+  private class Divide extends Op {
+    Long number;
+
+    Divide(Long number) {
+      this.number = number;
+    }
+
+    @Override
+    Long applyOperation(Long current) {
+      return current / number;
+    }
+  }
+
+  private class Transition extends Op {
+    Long from;
+    Long to;
+
+    Transition(Long from, Long to) {
+      this.from = from;
+      this.to = to;
+    }
+
+    @Override
+    Long applyOperation(Long current) {
+      return Long.valueOf(current.toString().replace(from.toString(), to.toString()));
+    }
+  }
+
+  private class Oct extends Op {
+    @Override
+    Long applyOperation(Long current) {
+      return Long.valueOf(Long.toOctalString(current));
+    }
+  }
+
+  private class Bksp extends Op {
+    @Override
+    Long applyOperation(Long current) {
+      if (current.toString().length() == 1) return 0L;
+
+      return Long.valueOf(current.toString().substring(0, current.toString().length() - 1));
+    }
+  }
+
+
+
 
   private void clear() {
     possibleNumbers.clear();

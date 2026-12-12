@@ -1,5 +1,7 @@
 package common.location;
 
+import java.util.Objects;
+
 public class Loc implements Comparable<Loc> {
 
   private final long row;
@@ -12,7 +14,24 @@ public class Loc implements Comparable<Loc> {
 
   @Override
   public int compareTo(Loc o) {
-    return 0;
+    return this.row == o.row
+            ? Long.compare(this.col, o.col)
+            : Long.compare(this.row, o.row);
+  }
+
+  @Override
+  public boolean equals(Object obj) {
+    if (this == obj) return true;
+    if (obj == null || getClass() != obj.getClass()) return false;
+
+    Loc point = (Loc) obj;
+
+    return this.row == point.row && this.col == point.col;
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(this.row, this.col);
   }
 
   public long getCol() {

@@ -15,51 +15,40 @@ public class ProblemDay5 extends ProblemDay2026 {
     super(5);
   }
 
-  Set<Long> possibleNumbers = new HashSet<>();
-  List<String> buttonsAvailable = new ArrayList<>();
+  private final Set<Long> possibleNumbers = new HashSet<>();
+  private List<String> buttonsAvailable = new ArrayList<>();
+  private boolean isPart2;
 
   private static final int LIMIT = 3;
 
   // ANSWER: 21665
   @Override
   protected Object part1() {
-    clearOtherVariablesAndSetButton();
-
-    backtrackAllCombinations(
-            new ArrayList<>()
-    );
-
-    return possibleNumbers.stream()
-            .mapToLong(Long::longValue)
-            .sum();
+    isPart2 = false;
+    return solve();
   }
 
   // ANSWER: 40020712
   @Override
   protected Object part2() {
+    isPart2 = true;
+    return solve();
+  }
+
+  private Long solve() {
     clearOtherVariablesAndSetButton();
 
-    findAllPossibleNumbers(0L);
+    findAllPossibleNumbers(0L, new ArrayList<>());
 
     return possibleNumbers.stream()
             .mapToLong(Long::longValue)
             .sum();
   }
 
-  private void backtrackAllCombinations(List<String> operations) {
-    possibleNumbers.add(MicrowaveOperation.calculateValue(operations));
+  private void findAllPossibleNumbers(Long currentNumber, List<String> operations) {
+    if (!possibleNumbers.add(currentNumber) && isPart2) return;
 
-    if (operations.size() >= Math.min(LIMIT, buttonsAvailable.size())) return;
-
-    for (String button : buttonsAvailable) {
-      operations.add(button);
-      backtrackAllCombinations(operations);
-      operations.removeLast();
-    }
-  }
-
-  private void findAllPossibleNumbers(Long currentNumber) {
-    if (!possibleNumbers.add(currentNumber)) return;
+    if (!isPart2 && operations.size() >= Math.min(LIMIT, buttonsAvailable.size())) return;
 
     for (String button : buttonsAvailable) {
       MicrowaveOperation op = MicrowaveOperation.findOperation(button);
@@ -69,7 +58,9 @@ public class ProblemDay5 extends ProblemDay2026 {
       if (newNumber <= 0L) continue;
       if (newNumber >= 10_000L) continue;
 
-      findAllPossibleNumbers(newNumber);
+      operations.add(button);
+      findAllPossibleNumbers(newNumber, operations);
+      operations.removeLast();
     }
   }
 

@@ -81,14 +81,14 @@ public class ProblemDay5 extends ProblemDay2026 {
   private Long calculateValue(List<String> operations) {
     Long currentNumber = 0L;
     for (var operation : operations) {
-      Op op = findOperation(operation);
+      MicrowaveOperation op = findOperation(operation);
       currentNumber = op.applyOperation(currentNumber);
     }
 
     return currentNumber;
   }
 
-  private Op findOperation(String operation) {
+  private MicrowaveOperation findOperation(String operation) {
     if (operation.contains("*")) {
       return new Multiple(Long.valueOf(operation.substring(1)));
     } else if (operation.contains("/")) {
@@ -101,17 +101,17 @@ public class ProblemDay5 extends ProblemDay2026 {
     } else if (operation.contains("oct")) {
       return new Oct();
     } else if (operation.contains("bksp")) {
-      return new Bksp();
+      return new Backspace();
     } else {
       return new Add(Long.valueOf(operation));
     }
   }
 
-  private abstract class Op {
+  private abstract static class MicrowaveOperation {
     abstract Long applyOperation(Long current);
   }
 
-  private class Add extends Op {
+  private static class Add extends MicrowaveOperation {
     Long number;
 
     Add(Long number) {
@@ -124,7 +124,7 @@ public class ProblemDay5 extends ProblemDay2026 {
     }
   }
 
-  private class Multiple extends Op {
+  private static class Multiple extends MicrowaveOperation {
     Long number;
 
     Multiple(Long number) {
@@ -137,7 +137,7 @@ public class ProblemDay5 extends ProblemDay2026 {
     }
   }
 
-  private class Divide extends Op {
+  private static class Divide extends MicrowaveOperation {
     Long number;
 
     Divide(Long number) {
@@ -150,7 +150,7 @@ public class ProblemDay5 extends ProblemDay2026 {
     }
   }
 
-  private class Transition extends Op {
+  private static class Transition extends MicrowaveOperation {
     Long from;
     Long to;
 
@@ -165,14 +165,14 @@ public class ProblemDay5 extends ProblemDay2026 {
     }
   }
 
-  private class Oct extends Op {
+  private static class Oct extends MicrowaveOperation {
     @Override
     Long applyOperation(Long current) {
       return Long.valueOf(Long.toOctalString(current));
     }
   }
 
-  private class Bksp extends Op {
+  private static class Backspace extends MicrowaveOperation {
     @Override
     Long applyOperation(Long current) {
       if (current.toString().length() == 1) return 0L;
@@ -185,7 +185,7 @@ public class ProblemDay5 extends ProblemDay2026 {
     if (!possibleNumbers.add(currentNumber)) return;
 
     for (String button : buttonsAvailable) {
-      Op op = findOperation(button);
+      MicrowaveOperation op = findOperation(button);
 
       Long newNumber = op.applyOperation(currentNumber);
 

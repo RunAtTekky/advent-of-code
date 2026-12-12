@@ -1,12 +1,8 @@
 package year26.days;
 
-import common.grid.CharGrid;
 import utils.StringUtils;
 import year26.ProblemDay2026;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 import java.util.stream.IntStream;
 
 public class ProblemDay4 extends ProblemDay2026 {
@@ -40,19 +36,15 @@ public class ProblemDay4 extends ProblemDay2026 {
   }
 
   private boolean isValidRepeatingLength(int repeatingLength, String barcode) {
-    Map<Integer, Character> map = new HashMap<>();
+    char[] pattern = new char[repeatingLength];
 
-    for (int i=0; i<barcode.length(); i+=repeatingLength) {
-      for (int j=0; j<repeatingLength && (i+j) < barcode.length(); j++) {
-        int currentIdx = i + j;
-        Character currentChar = barcode.charAt(currentIdx);
+    for (int i=0; i<barcode.length(); i++) {
+      char currentChar = barcode.charAt(i);
+      if (currentChar == UNKNOWN_CHARACTER) continue;
 
-        if (currentChar.equals(UNKNOWN_CHARACTER)) continue;
-
-        map.computeIfAbsent(currentIdx%repeatingLength, idx -> currentChar);
-
-        if (!map.get(currentIdx%repeatingLength).equals(currentChar)) return false;
-      }
+      int position = i % repeatingLength;
+      if (pattern[position] == 0) pattern[position] = currentChar;
+      else if (pattern[position] != currentChar) return false;
     }
 
     return true;

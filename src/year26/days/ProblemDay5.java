@@ -5,7 +5,6 @@ import year26.ProblemDay2026;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -27,7 +26,6 @@ public class ProblemDay5 extends ProblemDay2026 {
     clearOtherVariablesAndSetButton();
 
     backtrackAllCombinations(
-            new ArrayList<>(Collections.nCopies(buttonsAvailable.size(), false)),
             new ArrayList<>()
     );
 
@@ -48,18 +46,15 @@ public class ProblemDay5 extends ProblemDay2026 {
             .sum();
   }
 
-  private void backtrackAllCombinations(List<Boolean> taken, List<String> operations) {
+  private void backtrackAllCombinations(List<String> operations) {
     possibleNumbers.add(MicrowaveOperation.calculateValue(operations));
 
-    if (operations.size() >= Math.min(LIMIT,buttonsAvailable.size())) return;
+    if (operations.size() >= Math.min(LIMIT, buttonsAvailable.size())) return;
 
-    for (int i=0; i<buttonsAvailable.size(); i++) {
-      taken.set(i, true);
-      operations.add(buttonsAvailable.get(i));
-      backtrackAllCombinations(taken, operations);
-
+    for (String button : buttonsAvailable) {
+      operations.add(button);
+      backtrackAllCombinations(operations);
       operations.removeLast();
-      taken.set(i, false);
     }
   }
 

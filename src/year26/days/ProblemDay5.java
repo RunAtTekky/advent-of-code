@@ -30,25 +30,29 @@ public class ProblemDay5 extends ProblemDay2026 {
 
     findAllPossibleCombinations();
 
-    System.out.println(possibleCombinations.size());
-
     possibleCombinations.stream()
             .filter(comb -> comb.size() <= LIMIT)
             .mapToLong(this::calculateValue)
             .forEach(comb -> possibleNumbers.add(comb));
-
-    possibleNumbers.stream()
-            .sorted()
-            .forEach(e -> System.out.println(e));
 
     return possibleNumbers.stream()
             .mapToLong(Long::longValue)
             .sum();
   }
 
+  // ANSWER: 40020712
   @Override
   protected Object part2() {
-    return null;
+    clear();
+    buttonsAvailable = Arrays.stream(takeInput().split(" "))
+            .map(button -> button.substring(1, button.length() - 1))
+            .toList();
+
+    findAllPossibleNumbers(0L);
+
+    return possibleNumbers.stream()
+            .mapToLong(Long::longValue)
+            .sum();
   }
 
   private void findAllPossibleCombinations() {
@@ -177,12 +181,23 @@ public class ProblemDay5 extends ProblemDay2026 {
     }
   }
 
+  private void findAllPossibleNumbers(Long currentNumber) {
+    if (!possibleNumbers.add(currentNumber)) return;
 
+    for (String button : buttonsAvailable) {
+      Op op = findOperation(button);
 
+      Long newNumber = op.applyOperation(currentNumber);
+
+      if (newNumber <= 0L) continue;
+      if (newNumber >= 10_000L) continue;
+
+      findAllPossibleNumbers(newNumber);
+    }
+  }
 
   private void clear() {
     possibleNumbers.clear();
     possibleCombinations.clear();
   }
-
 }

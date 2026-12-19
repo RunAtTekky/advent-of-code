@@ -14,7 +14,7 @@ public abstract class ProblemDay {
   }
 
   public static File getResource(String path) {
-    return new File("src/resources/" + path);
+    return new File("src/test/resources/" + path);
   }
 
   public static String getResourceAsString(String path) {

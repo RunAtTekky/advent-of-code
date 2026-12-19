@@ -44,7 +44,6 @@ public class ProblemDay3 extends ProblemDay2026 {
 
   Set<Square> validSquares = new HashSet<>();
 
-  // ANSWER: 316
   @Override
   protected Object part1() {
     isPart1 = true;
@@ -55,7 +54,6 @@ public class ProblemDay3 extends ProblemDay2026 {
     return validSquares.size();
   }
 
-  // ANSWER: 1273
   @Override
   protected Object part2() {
     isPart1 = false;

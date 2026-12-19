@@ -21,14 +21,12 @@ public class ProblemDay5 extends ProblemDay2026 {
 
   private static final int LIMIT = 3;
 
-  // ANSWER: 21665
   @Override
   protected Object part1() {
     isPart2 = false;
     return solve();
   }
 
-  // ANSWER: 40020712
   @Override
   protected Object part2() {
     isPart2 = true;

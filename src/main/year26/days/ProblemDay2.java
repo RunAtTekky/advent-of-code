@@ -46,7 +46,6 @@ public class ProblemDay2 extends ProblemDay2026 {
     return totalDistance;
   }
 
-  // ANSWER: 5683
   @Override
   protected Object part2() {
     resetVariables();

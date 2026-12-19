@@ -33,9 +33,6 @@ public abstract class ProblemDay {
     return getResourceAsString(getDayPath());
   }
 
-  private Object solutionPart1;
-  private Object solutionPart2;
-
   protected abstract Object part1();
 
   protected abstract Object part2();

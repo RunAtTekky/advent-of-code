@@ -14,7 +14,7 @@ public abstract class ProblemDay {
   }
 
   public static File getResource(String path) {
-    return new File("src/resources/" + path);
+    return new File("src/test/resources/" + path);
   }
 
   public static String getResourceAsString(String path) {
@@ -32,9 +32,6 @@ public abstract class ProblemDay {
   protected String takeInput() {
     return getResourceAsString(getDayPath());
   }
-
-  private Object solutionPart1;
-  private Object solutionPart2;
 
   protected abstract Object part1();
 

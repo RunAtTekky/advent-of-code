@@ -13,7 +13,6 @@ public class ProblemDay4 extends ProblemDay2026 {
 
   private static final Character UNKNOWN_CHARACTER = '?';
 
-  // ANSWER: 8023
   @Override
   protected Object part1() {
     return StringUtils.streamLines(takeInput())
@@ -30,7 +29,6 @@ public class ProblemDay4 extends ProblemDay2026 {
             .orElse(-1);
   }
 
-  // ANSWER: 1524
   @Override
   protected Object part2() {
     String barcode = takeInput().replace("\n", "");

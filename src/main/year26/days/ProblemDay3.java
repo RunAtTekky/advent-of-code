@@ -8,6 +8,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.LongStream;
 
 public class ProblemDay3 extends ProblemDay2026 {
   public ProblemDay3() {
@@ -15,6 +16,8 @@ public class ProblemDay3 extends ProblemDay2026 {
   }
 
   private CharGrid grid;
+
+  boolean isPart1 = true;
 
   private record Square(Loc A, Loc B, Loc C, Loc D) implements Comparable<Square> {
 
@@ -41,9 +44,9 @@ public class ProblemDay3 extends ProblemDay2026 {
 
   Set<Square> validSquares = new HashSet<>();
 
-  // ANSWER: 316
   @Override
   protected Object part1() {
+    isPart1 = true;
     validSquares.clear();
     grid = new CharGrid(takeInput());
 
@@ -51,9 +54,9 @@ public class ProblemDay3 extends ProblemDay2026 {
     return validSquares.size();
   }
 
-  // ANSWER: 1273
   @Override
   protected Object part2() {
+    isPart1 = false;
     validSquares.clear();
     grid = new CharGrid(takeInput());
 
@@ -64,14 +67,14 @@ public class ProblemDay3 extends ProblemDay2026 {
   private void addAllValidSquares() {
     for (int i=0; i<grid.getRows(); i++) {
       for (int j=0; j<grid.getCols(); j++) {
-        if (!isOnTree(new Loc(i, j))) continue;
+        if (!isTree(new Loc(i, j))) continue;
 
         addSquaresMadeStartingWith(new Loc(i, j));
       }
     }
   }
 
-  private boolean isOnTree(Loc point) {
+  private boolean isTree(Loc point) {
     if (!grid.isValidLoc(point)) return false;
 
     char TREE = '#';
@@ -79,11 +82,30 @@ public class ProblemDay3 extends ProblemDay2026 {
   }
 
   private void addSquaresMadeStartingWith(Loc startFrom) {
+    if (isPart1) {
+      // Go horizontally
+      LongStream.range(startFrom.getCol(), grid.getCols())
+              .mapToObj(col -> new Loc(startFrom.getRow(), col))
+              .filter(this::isTree)
+              .filter(point -> !startFrom.equals(point))
+              .forEach(point -> addValidSquare(startFrom, point));
+
+      // Go vertically
+      LongStream.range(startFrom.getRow(), grid.getRows())
+              .mapToObj(row -> new Loc(row, startFrom.getCol()))
+              .filter(this::isTree)
+              .filter(point -> !startFrom.equals(point))
+              .forEach(point -> addValidSquare(startFrom, point));
+
+      return;
+    }
+
+    // This will happen in part 2
     for (long i=startFrom.getRow(); i<grid.getRows(); i++) {
       for (long j=startFrom.getCol(); j<grid.getCols(); j++) {
         Loc point = new Loc(i, j);
         if (startFrom.equals(point)
-                || !isOnTree(point)) continue;
+                || !isTree(point)) continue;
 
         addValidSquare(startFrom, point);
       }
@@ -98,7 +120,7 @@ public class ProblemDay3 extends ProblemDay2026 {
     Loc bottomLeft = new Loc(bottomRight.getRow() - verticalDistance, bottomRight.getCol() - horizontalDistance);
 
     // first and second points exist on the grid and are trees
-    if(isOnTree(bottomRight) && isOnTree(bottomLeft)) {
+    if(isTree(bottomRight) && isTree(bottomLeft)) {
       validSquares.add(new Square(firstPoint, secondPoint, bottomRight, bottomLeft).sort());
     }
   }

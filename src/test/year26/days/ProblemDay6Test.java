@@ -3,10 +3,14 @@ package year26.days;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.awt.*;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 public class ProblemDay6Test {
 
@@ -48,8 +52,8 @@ public class ProblemDay6Test {
 
   @Test
   public void checkPart2() {
-    int expected = 0;
-    int actual = (int) problemDay6.part2();
+    List<ProblemDay6.Pair> expected = List.of(new ProblemDay6.Pair(45, 36));
+    List<ProblemDay6.Pair> actual = (List<ProblemDay6.Pair>) problemDay6.part2();
 
     assertEquals(expected, actual);
   }
@@ -83,6 +87,35 @@ public class ProblemDay6Test {
     Integer expected = 6;
     Integer actual = problemDay6.findCenter(problemDay6.findSquareLength(problemDay6.findCorners()));
 
+    assertEquals(expected, actual);
+  }
+
+  @Test
+  public void isBottomLeftTest() {
+    problemDay6.ID1 = new Point(0, 1);
+    problemDay6.ID2 = new Point(2, 2);
+    problemDay6.ID3 = new Point(0, 0);
+
+    assertTrue(problemDay6.isBottomLeft(3));
+    assertFalse(problemDay6.isBottomLeft(4));
+  }
+
+  @Test
+  public void triangulationTest() {
+    problemDay6.ID1 = new Point(11, 20);
+    problemDay6.ID2 = new Point(10, 22);
+    problemDay6.ID3 = new Point(12, 20);
+
+    problemDay6.distanceMap.clear();
+
+    Set<Integer> corners = problemDay6.findCorners();
+    corners.addAll(List.of(1, 2, 3));
+    problemDay6.findDistances(corners);
+
+    var distances = problemDay6.findDistanceFromEachPoint(corners, 7);
+
+    var expected = List.of(new ProblemDay6.Pair(12, 22));
+    var actual = problemDay6.findCoordinates(distances);
     assertEquals(expected, actual);
   }
 

@@ -4,6 +4,7 @@ import year26.days.ProblemDay2;
 import year26.days.ProblemDay3;
 import year26.days.ProblemDay4;
 import year26.days.ProblemDay5;
+import year26.days.ProblemDay6;
 
 void main() {
   ProblemDay day1 = new ProblemDay1();
@@ -20,5 +21,8 @@ void main() {
 
   ProblemDay day5 = new ProblemDay5();
   day5.printAnswer();
+
+  ProblemDay day6 = new ProblemDay6();
+  day6.printAnswer();
 
 }
